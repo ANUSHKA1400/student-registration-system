@@ -25,58 +25,12 @@ Enforces strict input sanitation and boundary checks to mitigate injection vulne
 * **Email Syntax Validation**: Validates standard email address formatting using `/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/`.
 * **Length Boundary Enforcement**: Restricts character inputs between **8 and 20 characters** to prevent buffer overflow and payload flooding attacks.
 * **Real-time Input Filtering (`onkeyup`)**: Strips non-alphabetic characters instantly on keypress.
-
 ---
-
 ## 📁 Repository File Structure
+
 student-registration-system/
 ├── index.html            # Main Student Registration form, data table & Assignment 1 cards
 ├── validation-suite.html # Dedicated Assignment 2 Input Validation Suite form
 ├── style.css             # Responsive layout, form cards, and custom CSS styling
 ├── script.js            # Storage logic, validation regex handlers, and DOM event listeners
 └── README.md             # Project & web security documentation
-🛠️ Built With:-
-
-HTML5: Semantic layout, form controls, state/district dropdowns, and input whitelisting attributes.
-CSS3: Flexible card layout, data table styling, and dynamic background containers.
-JavaScript (ES6+): Regular expressions (RegExp), Web Storage API (localStorage, cookies), event listeners, and DOM tree manipulation.
-
-🛡️ Regular Expression (Regex) Security Reference
-Validation Type
-Pattern / Logic
-Security Objective
-Digits Only
-/^\d+$/
-Restricts non-numeric characters (Student IDs, Phone Numbers).
-Alphabetic Only
-/^[a-zA-Z]+$/
-Restricts digits and special characters to prevent script injection.
-Special Chars Only
-/^[^a-zA-Z0-9]+$/
-Ensures input contains symbols only without letters or numbers.
-Email Validation
-/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-Validates standard RFC-compliant email structure.
-Length Boundaries
-val.length >= 8 && val.length <= 20
-Prevents buffer overflow and DoS attacks by restricting input size.
-📚 HTTP Response Codes Quick Reference
-Series
-Category
-Frequently Occurring Codes & Description
-1xx
-Informational## 📚 HTTP Response Codes Quick Reference
-
-| Status Code Series | Category | Description |
-| :--- | :--- | :--- |
-| **1xx** | Informational | **100 Continue**: Protocol handshake in progress. |
-| **2xx** | Success | **200 OK**: Request succeeded; **201 Created**: Resource initialized. |
-| **3xx** | Redirection | **301 Moved Permanently**: Relocated URI; **302 Found**: Temporary redirect. |
-| **4xx** | Client Errors | **400 Bad Request**: Malformed syntax; **401 Unauthorized**: Auth required; **403 Forbidden**: Access denied; **404 Not Found**: Resource missing. |
-| **5xx** | Server Errors | **500 Internal Server Error**: Unhandled backend exception; **503 Service Unavailable**: Server temporary overload. |
-💻 How to Run
-Clone the Repository:
-git clone [suspicious link removed]
-Launch in Browser:
-Open index.html for the Student Registration System & Assignment 1 Exercises.
-Open validation-suite.html for the Assignment 2 Input Validation Suite.
