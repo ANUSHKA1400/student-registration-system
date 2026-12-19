@@ -3,36 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Registration System</title>
+  <title>Student Registration System & HTML-JS Exercises</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
     <h1>Student Registration System</h1>
-    <p class="description">Register student details and manage the records with edit/delete functionality.</p>
+    <p class="description">Register student details and manage records with integrated client-side validation and DOM features.</p>
 
+    <!-- Original Student Registration Form + Input Validation & Filtering -->
     <div class="form-card">
+      <h2>Student Registration Form</h2>
       <form id="studentForm">
+        <!-- Task 5: Alphanumeric & Special Character Filtering -->
         <div class="form-group">
-          <label for="name">Student Name</label>
-          <input type="text" id="name" placeholder="Enter student name" required />
+          <label for="name">Student Name (Letters & Spaces Only)</label>
+          <input type="text" id="name" placeholder="Enter student name" onkeyup="restrictSpecialChars()" required />
+          <span id="alphaMsg" style="color: red; font-size: 0.85em;"></span>
         </div>
+
         <div class="form-group">
           <label for="studentId">Student ID</label>
           <input type="text" id="studentId" placeholder="Enter student ID" required />
         </div>
+
+        <!-- Task 6: Email Syntax Validation -->
         <div class="form-group">
           <label for="email">Email ID</label>
-          <input type="email" id="email" placeholder="Enter email address" required />
+          <input type="email" id="email" placeholder="Enter email address" onblur="validateEmail()" required />
+          <span id="emailMsg" style="font-size: 0.85em;"></span>
         </div>
+
         <div class="form-group">
           <label for="contact">Contact No</label>
           <input type="text" id="contact" placeholder="Enter contact number" required />
         </div>
+
+        <!-- Tasks 3 & 4: Dynamic State & District Dropdowns -->
+        <div class="form-group">
+          <label for="stateSelect">State</label>
+          <select id="stateSelect" onchange="updateDistricts()">
+            <option value="">-- Select State --</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Maharashtra">Maharashtra</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="districtSelect">District</label>
+          <select id="districtSelect">
+            <option value="">-- Select District --</option>
+          </select>
+        </div>
+
         <button type="submit">Register</button>
       </form>
     </div>
 
+    <!-- Task 1: Cookie Management Section -->
+    <div class="form-card">
+      <h2>Exercise 1: Cookie Management</h2>
+      <button type="button" onclick="displayCookies()">Show Cookies</button>
+      <p id="cookieOutput" style="margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <!-- Task 2: Dynamic Background Color Section -->
+    <div class="form-card">
+      <h2>Exercise 2: Dynamic Div Background Color</h2>
+      <div style="margin-bottom: 10px;">
+        <button type="button" onclick="changeColor('red')">RED</button>
+        <button type="button" onclick="changeColor('blue')">BLUE</button>
+        <button type="button" onclick="changeColor('green')">GREEN</button>
+        <button type="button" onclick="changeColor('yellow')">YELLOW</button>
+      </div>
+      <div id="targetDiv" class="color-box" style="width: 100%; height: 80px; background-color: #f0f0f0; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 4px;">
+        Display color name and change background
+      </div>
+    </div>
+
+    <!-- Registered Students Table -->
     <div class="table-card">
       <h2>Registered Students</h2>
       <div class="table-container">
@@ -43,6 +92,7 @@
               <th>Student ID</th>
               <th>Email</th>
               <th>Contact</th>
+              <th>State / District</th>
               <th>Actions</th>
             </tr>
           </thead>
