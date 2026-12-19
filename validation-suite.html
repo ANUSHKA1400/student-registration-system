@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 2 - Input Validation Suite</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f4f9; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; max-width: 500px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; }
+    input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    .error { color: red; font-size: 0.85em; margin-top: 3px; display: block; }
+    .success { color: green; font-size: 0.85em; margin-top: 3px; display: block; }
+    button { padding: 10px 15px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Assignment 2: Input Validation Suite</h2>
+    <form id="valForm" onsubmit="return validateAllInputs(event)">
+      
+      <!-- 1. Digits Only -->
+      <div class="form-group">
+        <label for="digitsInput">1. Digits Only:</label>
+        <input type="text" id="digitsInput" placeholder="e.g. 123456">
+        <span id="digitsErr" class="error"></span>
+      </div>
+
+      <!-- 2. Alphabetic Characters Only -->
+      <div class="form-group">
+        <label for="alphaInput">2. Alphabetic Characters (a-z, A-Z):</label>
+        <input type="text" id="alphaInput" placeholder="e.g. Anushka">
+        <span id="alphaErr" class="error"></span>
+      </div>
+
+      <!-- 3. Special Characters Only -->
+      <div class="form-group">
+        <label for="specialInput">3. Special Characters Only (&$, <>/?, etc.):</label>
+        <input type="text" id="specialInput" placeholder="e.g. @#$%!">
+        <span id="specialErr" class="error"></span>
+      </div>
+
+      <!-- 4. Email Address Validation -->
+      <div class="form-group">
+        <label for="emailInput">4. Email Address:</label>
+        <input type="text" id="emailInput" placeholder="e.g. student@domain.com">
+        <span id="emailErr" class="error"></span>
+      </div>
+
+      <!-- 5. Minimum & Maximum Length -->
+      <div class="form-group">
+        <label for="lengthInput">5. Text Length (8 to 20 Characters):</label>
+        <input type="text" id="lengthInput" placeholder="8-20 characters long">
+        <span id="lengthErr" class="error"></span>
+      </div>
+
+      <button type="submit">Validate Form</button>
+      <div id="formSuccess" class="success" style="margin-top: 10px; font-weight: bold;"></div>
+    </form>
+  </div>
+
+  <script>
+    function validateAllInputs(e) {
+      e.preventDefault();
+
+      const digits = document.getElementById("digitsInput").value.trim();
+      const alpha = document.getElementById("alphaInput").value.trim();
+      const special = document.getElementById("specialInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+      const lengthText = document.getElementById("lengthInput").value.trim();
+
+      let isValid = true;
+
+      // 1. Digits Only Validation
+      if (!/^\d+$/.test(digits)) {
+        document.getElementById("digitsErr").innerText = "Must contain digits (0-9) only!";
+        isValid = false;
+      } else {
+        document.getElementById("digitsErr").innerText = "";
+      }
+
+      // 2. Alphabetic Only Validation
+      if (!/^[a-zA-Z]+$/.test(alpha)) {
+        document.getElementById("alphaErr").innerText = "Must contain letters (a-z, A-Z) only!";
+        isValid = false;
+      } else {
+        document.getElementById("alphaErr").innerText = "";
+      }
+
+      // 3. Special Characters Only Validation
+      if (!/^[^a-zA-Z0-9]+$/.test(special)) {
+        document.getElementById("specialErr").innerText = "Must contain special characters only (no letters or numbers)!";
+        isValid = false;
+      } else {
+        document.getElementById("specialErr").innerText = "";
+      }
+
+      // 4. Email Address Validation
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById("emailErr").innerText = "Invalid email address format!";
+        isValid = false;
+      } else {
+        document.getElementById("emailErr").innerText = "";
+      }
+
+      // 5. Length Boundaries Validation (8 to 20 chars)
+      if (lengthText.length < 8 || lengthText.length > 20) {
+        document.getElementById("lengthErr").innerText = `Length is ${lengthText.length}. Must be between 8 and 20 characters!`;
+        isValid = false;
+      } else {
+        document.getElementById("lengthErr").innerText = "";
+      }
+
+      if (isValid) {
+        document.getElementById("formSuccess").innerText = " All Assignment 2 Validations Passed Successfully!";
+      } else {
+        document.getElementById("formSuccess").innerText = "";
+      }
+
+      return isValid;
+    }
+  </script>
+</body>
+</html>
